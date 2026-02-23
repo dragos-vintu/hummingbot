@@ -51,6 +51,9 @@ ORDER_HISTORY_URL = "/full/v1/order_history"
 FILL_HISTORY_URL = "/full/v1/fill_history"
 SERVER_TIME_URL = "" # Not explicit, we can just use the machine time or extract from headers
 
+# Websocket
+WS_HEARTBEAT_TIME_INTERVAL = 30
+
 # Limits
 REQUEST_WEIGHT = "REQUEST_WEIGHT"
 

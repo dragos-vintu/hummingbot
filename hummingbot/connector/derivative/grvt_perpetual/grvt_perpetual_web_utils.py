@@ -84,4 +84,5 @@ async def get_current_server_time(
     
     # Normally we would parse Date from headers, but for now fallback to local time if not possible
     import time
-    return time.time() * 1000
+    # Return seconds since epoch
+    return time.time()

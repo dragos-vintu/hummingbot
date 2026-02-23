@@ -18,7 +18,7 @@ from hummingbot.connector.derivative.grvt_perpetual.grvt_perpetual_user_stream_d
 from hummingbot.connector.trading_rule import TradingRule
 from hummingbot.core.api_throttler.data_types import RateLimit
 from hummingbot.core.data_type.common import OrderType, PositionAction, PositionMode, PositionSide, TradeType
-from hummingbot.core.data_type.in_flight_order import InFlightOrder, OrderUpdate, TradeUpdate
+from hummingbot.core.data_type.in_flight_order import InFlightOrder, OrderState, OrderUpdate, TradeUpdate
 from hummingbot.core.data_type.order_book_tracker_data_source import OrderBookTrackerDataSource
 from hummingbot.core.data_type.trade_fee import TokenAmount, TradeFeeBase, DeductedFromReturnsTradeFee, AddedToCostTradeFee
 from hummingbot.core.data_type.user_stream_tracker_data_source import UserStreamTrackerDataSource
@@ -176,7 +176,8 @@ class GRVTPerpetualDerivative(DerivativeBase):
             "subAccountID": int(self._auth._sub_account_id),
             "isMarket": order_type == OrderType.MARKET,
             "timeInForce": 1 if order_type == OrderType.LIMIT else 0,
-            "postOnly": order_type == OrderType.LIMIT_MAKER,
+            # GRVT post-only is a separate flag; do not infer from LIMIT_MAKER (not supported by this connector)
+            "postOnly": bool(kwargs.get("post_only", False)),
             "reduceOnly": position_action == PositionAction.CLOSE,
             "legs": [
                 {
